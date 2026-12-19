@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DermaAI - Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>🔬 DermaAI</h2>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/history">History</a>
+    </div>
+</nav>
+
+<div class="page-container">
+
+    <h1 class="page-title">📊 Dashboard Analytics</h1>
+
+    <p class="description">
+        Monitor your VGG16 skin classification results.
+    </p>
+
+    <!-- SUMMARY CARDS -->
+    <div class="dashboard-grid">
+
+        <div class="metric-card">
+            <h3>🖼️ Total Images Analyzed</h3>
+            <h1>{{ total_images }}</h1>
+        </div>
+
+        <div class="metric-card">
+            <h3>🧬 Categories Predicted</h3>
+            <h1>{{ unique_categories }}/7</h1>
+        </div>
+
+    </div>
+
+    <!-- CHARTS -->
+    <div class="chart-grid">
+
+        <div class="result-card chart-card">
+            <h2>🥧 Category Distribution</h2>
+            <canvas id="pieChart"></canvas>
+        </div>
+
+        <div class="result-card chart-card">
+            <h2>📊 Category-wise Count</h2>
+            <canvas id="barChart"></canvas>
+        </div>
+
+    </div>
+
+    <!-- CATEGORY COUNT -->
+    <div class="result-card">
+
+        <h2>📈 Prediction Statistics</h2>
+
+        {% for category, count in category_counts.items() %}
+
+        <div class="score-row">
+
+            <div class="score-heading">
+                <span>{{ category }}</span>
+                <strong>{{ count }}</strong>
+            </div>
+
+            <div class="progress-background">
+                <div class="progress-fill"
+                style="width: {{ (count / total_images * 100) if total_images else 0 }}%;">
+                </div>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- RECENT PREDICTIONS -->
+    <div class="result-card">
+
+        <h2>🕘 Recent Predictions</h2>
+
+        {% if records %}
+
+        {% for record in records[:5] %}
+
+        <div class="history-card">
+
+            <h3>{{ record['predicted_class'] }}</h3>
+
+            <p>
+                Model Score:
+                {{ "%.2f"|format(record['model_score']) }}%
+            </p>
+
+            <p>Date: {{ record['created_at'] }}</p>
+
+            <a href="/download/{{ record['id'] }}"
+               class="secondary-btn">
+                Download PDF
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+        {% else %}
+
+        <p>No predictions available yet.</p>
+
+        {% endif %}
+
+        <a href="/history" class="secondary-btn">
+            View All History
+        </a>
+
+    </div>
+
+    <a href="/" class="primary-btn">
+        + Analyze New Image
+    </a>
+
+</div>
+
+<!-- CHART DATA AND CONFIGURATION -->
+<script>
+
+// CHECK CHART.JS
+if (typeof Chart === "undefined") {
+    alert("Chart.js is NOT loaded! Please check your internet connection.");
+} else {
+    console.log("Chart.js loaded successfully!");
+}
+
+// GET DATA FROM FLASK
+const categoryLabels = {{ category_counts.keys()|list|tojson }};
+const categoryValues = {{ category_counts.values()|list|tojson }};
+
+const chartColors = [
+    '#8b5cf6',
+    '#ec4899',
+    '#06b6d4',
+    '#f59e0b',
+    '#10b981',
+    '#6366f1',
+    '#f97316'
+];
+
+// PIE CHART
+if (typeof Chart !== "undefined") {
+
+    new Chart(document.getElementById('pieChart'), {
+
+        type: 'pie',
+
+        data: {
+            labels: categoryLabels,
+
+            datasets: [{
+                data: categoryValues,
+                backgroundColor: chartColors,
+                borderColor: '#1b1b35',
+                borderWidth: 3
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        color: '#ffffff',
+                        padding: 15
+                    }
+                }
+            }
+        }
+
+    });
+
+    // BAR CHART
+    new Chart(document.getElementById('barChart'), {
+
+        type: 'bar',
+
+        data: {
+            labels: categoryLabels,
+
+            datasets: [{
+                label: 'Prediction Count',
+                data: categoryValues,
+                backgroundColor: chartColors,
+                borderRadius: 8
+            }]
+        },
+
+        options: {
+            responsive: true,
+
+            scales: {
+                x: {
+                    ticks: {
+                        color: '#ffffff'
+                    },
+                    grid: {
+                        display: false
+                    }
+                },
+
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        color: '#ffffff',
+                        precision: 0
+                    },
+                    grid: {
+                        color: '#39345d'
+                    }
+                }
+            },
+
+            plugins: {
+                legend: {
+                    labels: {
+                        color: '#ffffff'
+                    }
+                }
+            }
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

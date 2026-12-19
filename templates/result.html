@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DermaAI | Prediction Results</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .result-hero {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .result-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .preview-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: contain;
+            background: #090d1b;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        .prediction-name {
+            color: #a78bfa;
+            font-size: 27px;
+            margin: 12px 0;
+        }
+
+        .score {
+            font-size: 48px;
+            font-weight: bold;
+            color: #22d3ee;
+            margin: 10px 0;
+        }
+
+        .small-text {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .disclaimer {
+            background: #30231c;
+            border: 1px solid #9a6537;
+            border-radius: 15px;
+            padding: 22px;
+            margin: 25px 0;
+            color: #fcd9a8;
+        }
+
+        .disclaimer h3 {
+            margin-bottom: 10px;
+            color: #fbbf24;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+            border-top: 1px solid #29334d;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 768px) {
+            .result-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .score {
+                font-size: 38px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <h2>🔬 DermaAI</h2>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/history">History</a>
+    </div>
+
+</nav>
+
+<div class="page-container">
+
+    <div class="result-hero">
+
+        <h1 class="page-title">🔬 Analysis Results</h1>
+
+        <p class="description">
+            VGG16 Deep Learning Skin Image Classification
+        </p>
+
+    </div>
+
+    <!-- IMAGE AND PREDICTION -->
+
+    <div class="result-layout">
+
+        <div class="result-card">
+
+            <h2>🖼️ Uploaded Skin Image</h2>
+
+            <img
+                src="data:image/jpeg;base64,{{ image_data }}"
+                class="preview-image"
+                alt="Uploaded skin image"
+            >
+
+            <p class="small-text">
+                File: {{ filename }}
+            </p>
+
+        </div>
+
+        <div class="result-card">
+
+            <p class="small-text">
+                TOP MODEL PREDICTION
+            </p>
+
+            <h2 class="prediction-name">
+                {{ predicted_class }}
+            </h2>
+
+            <div class="score">
+                {{ "%.2f"|format(model_score) }}%
+            </div>
+
+            <p class="small-text">
+                Model output score — not diagnostic certainty.
+            </p>
+
+            <hr style="border-color:#334155; margin:20px 0;">
+
+            <h3>🧬 Category Information</h3>
+
+            <p style="margin-top:12px;">
+                {{ disease_info }}
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- ALL CATEGORY SCORES -->
+
+    <div class="result-card">
+
+        <h2>📊 Classification Score Analysis</h2>
+
+        <p class="small-text">
+            Model scores for all seven skin disease categories.
+        </p>
+
+        {% for item in results %}
+
+        <div class="score-row">
+
+            <div class="score-heading">
+
+                <span>{{ item.name }}</span>
+
+                <strong>
+                    {{ "%.2f"|format(item.score) }}%
+                </strong>
+
+            </div>
+
+            <div class="progress-background">
+
+                <div class="progress-fill"
+                     style="width: {{ item.score }}%;">
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- DISCLAIMER -->
+
+    <div class="disclaimer">
+
+        <h3>⚠️ Important Medical Disclaimer</h3>
+
+        <p>{{ disclaimer }}</p>
+
+        <p style="margin-top:10px;">
+            This AI model is developed for educational and
+            demonstration purposes only. Its predictions are
+            not medical diagnoses and do not establish disease
+            presence or cancer risk. Please consult a qualified
+            dermatologist for medical evaluation.
+        </p>
+
+    </div>
+
+    <!-- ACTION BUTTONS -->
+
+    <div class="action-buttons">
+
+        <a href="/" class="primary-btn">
+            + Analyze Another Image
+        </a>
+
+        <a href="/history" class="secondary-btn">
+            View Prediction History
+        </a>
+
+        <a href="/dashboard" class="secondary-btn">
+            View Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    🔬 DermaAI | VGG16 Deep Learning Project
+</footer>
+
+</body>
+</html>

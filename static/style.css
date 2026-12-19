@@ -1,0 +1,271 @@
+
+/* =================================
+   DERMAAI - PREMIUM MEDICAL AI THEME
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #090d1b;
+    color: #f8fafc;
+    line-height: 1.6;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: #11182b;
+    border-bottom: 1px solid #29334d;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar h2 {
+    color: #a78bfa;
+    font-size: 25px;
+}
+
+.navbar a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #a78bfa;
+}
+
+/* MAIN CONTAINER */
+
+.page-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 45px auto;
+}
+
+.page-title {
+    font-size: 34px;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.description {
+    color: #94a3b8;
+    margin-bottom: 30px;
+}
+
+/* DASHBOARD GRID */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin: 25px 0;
+}
+
+.metric-card,
+.result-card {
+    background: linear-gradient(145deg, #17213a, #11182b);
+    border: 1px solid #293754;
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.metric-card:hover,
+.result-card:hover {
+    transform: translateY(-4px);
+    border-color: #8b5cf6;
+}
+
+.metric-card h3 {
+    color: #cbd5e1;
+    font-size: 16px;
+}
+
+.metric-card h1 {
+    color: #a78bfa;
+    font-size: 38px;
+    margin-top: 10px;
+}
+
+/* HEADINGS */
+
+.result-card h2 {
+    color: #c4b5fd;
+    margin-bottom: 22px;
+}
+
+/* CHART DISPLAY */
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+    margin: 25px 0;
+}
+
+.chart-card {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.chart-card canvas {
+    display: block;
+    width: 100% !important;
+    height: 350px !important;
+    max-width: 100%;
+}
+
+/* PROGRESS BARS */
+
+.score-row {
+    margin: 20px 0;
+}
+
+.score-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    color: #e2e8f0;
+}
+
+.progress-background {
+    height: 10px;
+    background: #29334d;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+    border-radius: 20px;
+    transition: width 0.5s;
+}
+
+/* HISTORY CARDS */
+
+.history-card {
+    background: #1c2943;
+    border: 1px solid #33415f;
+    padding: 20px;
+    border-radius: 14px;
+    margin: 15px 0;
+}
+
+.history-card h3 {
+    color: #c4b5fd;
+    margin-bottom: 8px;
+}
+
+.history-card p {
+    color: #cbd5e1;
+    margin: 5px 0;
+}
+
+/* BUTTONS */
+
+.primary-btn,
+.secondary-btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    margin: 10px 8px 10px 0;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.primary-btn {
+    background: linear-gradient(90deg, #7c3aed, #4f46e5);
+    color: white;
+    border: none;
+}
+
+.secondary-btn {
+    background: #243451;
+    color: #c4b5fd;
+    border: 1px solid #475569;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.2);
+}
+
+/* FORMS AND INPUTS */
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    background: #17213a;
+    border: 1px solid #475569;
+    border-radius: 9px;
+    color: white;
+    outline: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #8b5cf6;
+}
+
+/* IMAGES */
+
+img {
+    max-width: 100%;
+    border-radius: 12px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navbar a {
+        margin: 0 8px;
+    }
+
+    .dashboard-grid,
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-title {
+        font-size: 26px;
+    }
+
+    .page-container {
+        width: 94%;
+    }
+
+    .chart-card canvas {
+        height: 300px !important;
+    }
+}

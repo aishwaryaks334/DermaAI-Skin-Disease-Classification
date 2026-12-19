@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DermaAI | Prediction History</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .history-summary {
+            background: linear-gradient(135deg, #312e81, #6d28d9);
+            padding: 22px;
+            border-radius: 16px;
+            margin: 20px 0;
+        }
+
+        .history-summary h2 {
+            font-size: 32px;
+            color: white;
+        }
+
+        .history-card {
+            position: relative;
+            padding: 25px;
+            margin: 18px 0;
+            background: linear-gradient(145deg, #17213a, #11182b);
+            border: 1px solid #33415f;
+            border-radius: 16px;
+        }
+
+        .history-card h3 {
+            color: #c4b5fd;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .history-card p {
+            color: #cbd5e1;
+            margin: 8px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .history-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .delete-btn {
+            background: #991b1b;
+            color: white;
+            border: 1px solid #ef4444;
+            padding: 11px 20px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        .empty-history {
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .empty-history h2 {
+            color: #c4b5fd;
+            margin-bottom: 12px;
+        }
+
+        .history-label {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <h2>🔬 DermaAI</h2>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/history">History</a>
+    </div>
+
+</nav>
+
+<div class="page-container">
+
+    <!-- HEADER -->
+
+    <div class="history-header">
+
+        <div>
+            <h1 class="page-title">🕘 Prediction History</h1>
+
+            <p class="description">
+                View and manage your previous AI classification records.
+            </p>
+        </div>
+
+        <a href="/" class="primary-btn">
+            + New Analysis
+        </a>
+
+    </div>
+
+    <!-- SUMMARY -->
+
+    <div class="history-summary">
+
+        <p class="history-label">TOTAL PREDICTION RECORDS</p>
+
+        <h2>{{ records|length }}</h2>
+
+        <p>Stored in your DermaAI history database.</p>
+
+    </div>
+
+    {% if records %}
+
+    <!-- DELETE ALL -->
+
+    <form action="/clear-history"
+          method="POST"
+          onsubmit="return confirm('Are you sure you want to delete ALL prediction history? This cannot be undone.');"
+          style="margin-bottom:20px;">
+
+        <button type="submit" class="delete-btn">
+            🗑️ Delete All History
+        </button>
+
+    </form>
+
+    <!-- HISTORY RECORDS -->
+
+    {% for record in records %}
+
+    <div class="history-card">
+
+        <p class="history-label">
+            PREDICTION RECORD #{{ loop.index }}
+        </p>
+
+        <h3>🧬 {{ record['predicted_class'] }}</h3>
+
+        <p>
+            <strong>Image:</strong>
+            {{ record['filename'] }}
+        </p>
+
+        <p>
+            <strong>Model Score:</strong>
+            {{ "%.2f"|format(record['model_score']) }}%
+        </p>
+
+        <p>
+            <strong>Date & Time:</strong>
+            {{ record['created_at'] }}
+        </p>
+
+        <div class="history-actions">
+
+            <a href="/download/{{ record['id'] }}"
+               class="secondary-btn">
+                📄 Download PDF
+            </a>
+
+            <form action="/delete/{{ record['id'] }}"
+                  method="POST"
+                  onsubmit="return confirm('Delete this prediction record?');">
+
+                <button type="submit" class="delete-btn">
+                    🗑️ Delete
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+    {% else %}
+
+    <!-- EMPTY HISTORY -->
+
+    <div class="result-card empty-history">
+
+        <h2>📂 No History Available</h2>
+
+        <p class="description">
+            Your prediction records will appear here after image analysis.
+        </p>
+
+        <a href="/" class="primary-btn">
+            Upload Your First Image
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<footer style="text-align:center; padding:25px; color:#94a3b8;">
+    🔬 DermaAI | VGG16 Deep Learning Project
+</footer>
+
+</body>
+</html>

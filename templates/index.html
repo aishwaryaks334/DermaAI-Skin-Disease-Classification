@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DermaAI | Home</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>🔬 DermaAI</h2>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/history">History</a>
+    </div>
+</nav>
+
+<section class="hero">
+
+    <p class="tagline">AI POWERED SKIN IMAGE CLASSIFICATION</p>
+
+    <h1>Understand Your Skin Images<br>
+        With <span>Artificial Intelligence</span>
+    </h1>
+
+    <p class="description">
+        An academic deep learning project using VGG16
+        to classify skin images into seven categories.
+    </p>
+
+</section>
+
+<div class="upload-card">
+
+    <div class="upload-icon">🖼️</div>
+
+    <h2>Upload Skin Image</h2>
+
+    <p>Select a JPG, JPEG or PNG image for analysis.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form action="/predict"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <input type="file"
+               name="image"
+               accept=".jpg,.jpeg,.png"
+               required>
+
+        <button type="submit" class="primary-btn">
+            🔍 Analyze Image
+        </button>
+
+    </form>
+
+    <p class="small-text">
+        Maximum image size: 5 MB
+    </p>
+
+</div>
+
+<section class="features">
+
+    <div class="feature-card">
+        <h3>🧠 VGG16 Model</h3>
+        <p>Deep learning image classification architecture.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>📊 7 Categories</h3>
+        <p>Seven HAM10000 dataset categories.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>📄 PDF Reports</h3>
+        <p>Download individual prediction reports.</p>
+    </div>
+
+</section>
+
+<footer>
+    DermaAI | Skin Disease Classification | VGG16 Project
+    <p>Educational demonstration only. Not a medical diagnosis.</p>
+</footer>
+
+</body>
+</html>
